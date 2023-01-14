@@ -13,3 +13,4 @@ Added unit test suite for every file with `100% coverage`.
 
 Deploy [Coverage test report](https://machi3mfl.github.io/url-parser-exercise/) in GitHub Pages
 
+![https://user-images.githubusercontent.com/6089438/212494656-7d83a3b5-ece0-437a-88c7-d83cf5816736.png](https://user-images.githubusercontent.com/6089438/212494656-7d83a3b5-ece0-437a-88c7-d83cf5816736.png)
