@@ -42,7 +42,7 @@ class URLParser {
 
 ```
 
-# Use case example
+# Use case
 
 * We must receive an URL and return the correlative hash depending on URL structure.
 
