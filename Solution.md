@@ -46,11 +46,11 @@ class URLParser {
 
 * We must receive an URL and return the correlative hash depending on URL structure.
 
-### Entry URL 
+**Entry URL **
 
 `'/6/api/listings/3?sort=desc&limit=10'`
 
-### Expect result HASH
+**Expect result HASH**
 
 ```json
 {
@@ -107,7 +107,7 @@ interface iValidateParamResponse {
 
 You can check the logic used in the apiURl version 1 for more details.
 
-### Query Params Definition
+**Query Params Definition**
 
 ```javascript
 pathParamsDefinition: iValidateParam = {
@@ -144,7 +144,7 @@ pathParamsDefinition: iValidateParam = {
   };
 ```
 
-### Query Params Definition
+**Query Params Definition**
 
 ```javascript
 queryParamsDefinition: iValidateParam = {
