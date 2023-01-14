@@ -1,4 +1,4 @@
-## Class diagram
+# Class diagram
 
 The next class diagram describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.
 
@@ -42,7 +42,7 @@ class URLParser {
 
 ```
 
-## Use case example
+# Use case example
 
 * We must receive an URL and return the correlative hash depending on URL structure.
 
@@ -88,8 +88,7 @@ limit: 10
 
 You can check all the possibilities in the apiURLv1 test [file](https://github.com/Machi3mfl/url-parser-exercise/blob/ba9ee0c8712ea37fb3cd4b8667869948c36d4815/src/models/ApiURL/v1/apiURLv1.test.ts)
 
-
-## Scalability
+# Scalability
 
 The current solution is adaptable if the URL structure change. For example, if the path changes and now we have more parts separated by "/".
 All we must do is create a new class derived from ApiURL abstract class and add the validation parts defined in the `pathParamsDefinition` and  `queryParamsDefinition`.
@@ -105,3 +104,69 @@ interface iValidateParamResponse {
    value?: any ;
 }
 ```
+
+You can check the logic used in the apiURl version 1 for more details.
+
+### Query Params Definition
+
+```javascript
+pathParamsDefinition: iValidateParam = {
+    version: (value: string) => {
+      if (!isPositiveFloat(value)) {
+        return {
+          error: `Error: value "${value}" for "version" url param is invalid`,
+          value,
+        };
+      }
+      return { error: false, value };
+    },
+    api: (value: string) => {
+      if (value !== "api") {
+        return {
+          error: `Error: value "${value}" for "api" url param is invalid`,
+          value,
+        };
+      }
+      return { error: false };
+    },
+    collection: (value: string) => {
+      return { error: false, value };
+    },
+    id: (value: string) => {
+      if (!isPositiveInteger(value)) {
+        return {
+          error: `Error: value "${value}" for "id" url param is invalid`,
+          value,
+        };
+      }
+      return { error: false, value: parseInt(value) };
+    },
+  };
+```
+
+### Query Params Definition
+
+```javascript
+queryParamsDefinition: iValidateParam = {
+    sort: (value: string) => {
+      if (!["DESC", "ASC"].includes(value.toUpperCase())) {
+        return {
+          error: `Error: value "${value}" for "sort" search param is invalid`,
+          value: value,
+        };
+      }
+      return { error: false, value: value };
+    },
+    limit: (value: string) => {
+      if (!isPositiveInteger(value)) {
+        return {
+          error: `Error: value "${value}" for "limit" search param is invalid`,
+          value,
+        };
+      }
+      return { error: false, value: parseInt(value) };
+    },
+  };
+```
+
+In this way, we can easily use the URL parser for every URL structure. 
