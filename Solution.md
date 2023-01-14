@@ -3,16 +3,17 @@
 The next class diagram describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.
 
 > **Notation:**
-> The diagram was simplified, only showing the necessary for resolve the use case described in the exercise.
+> The diagram was simplified, and only shows the necessary to resolve the use case described in the exercise.
 
 ```mermaid
 classDiagram
 
-ApiURL -- ApiURLv1
-ApiURL -- ApiURLv2
 ApiURLv1 <|-- ApiURLFactory
 ApiURLv2 <|-- ApiURLFactory
 ApiURL -- URLParser
+ApiURL -- ApiURLv1
+ApiURL -- ApiURLv2
+
 
 class ApiURLv1 {
   parseURL(url: string): object
@@ -23,8 +24,7 @@ class ApiURLv2 {
 }
 
 class ApiURLFactory {
-  <<static>>
-  createApiURL(apiVersion: string)
+  static createApiURL(apiVersion: string)
 }
 
 class ApiURL {
@@ -44,8 +44,64 @@ class URLParser {
 
 ## Use case example
 
-* We must receive an url and return the correlative hash depending on url structure
+* We must receive an URL and return the correlative hash depending on URL structure.
+
+### Entry URL 
+
+`'/6/api/listings/3?sort=desc&limit=10'`
+
+### Expect result HASH
+
+```json
+{
+version: 6,
+collection: 'listings',
+id: 3,
+sort: 'desc',
+limit: 10
+}
+```
+
+1. Create a new instance of ApiURL using the ApiURL Factory
+
+```javascript
+const apiURL = ApiURLFactory.createApiURL('v1');
+```
+
+2. Use the ApiURL instance and call the `parseURL` method.
+
+```javascript
+const urlHash = apiURLv1.parseURL("http://example.com/6/api/listings/3?sort=desc&limit=10");
+```
+
+3. The `parseURL` method will return an object with the URL details hashed. For this case the result is:
+
+```json
+{
+version: 6,
+collection: 'listings',
+id: 3,
+sort: 'desc',
+limit: 10
+}
+```
+
+You can check all the possibilities in the apiURLv1 test [file](https://github.com/Machi3mfl/url-parser-exercise/blob/ba9ee0c8712ea37fb3cd4b8667869948c36d4815/src/models/ApiURL/v1/apiURLv1.test.ts)
+
 
 ## Scalability
 
-The current solution
+The current solution is adaptable if the URL structure change. For example, if the path changes and now we have more parts separated by "/".
+All we must do is create a new class derived from ApiURL abstract class and add the validation parts defined in the `pathParamsDefinition` and  `queryParamsDefinition`.
+These variables take care of parts validations and must implement the `iValidateParam interface`
+
+```javascript
+interface iValidateParam {
+  [key: string]: (value: string) => iValidateParamResponse
+}
+
+interface iValidateParamResponse {
+   error: string | false; 
+   value?: any ;
+}
+```
