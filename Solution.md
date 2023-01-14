@@ -107,7 +107,7 @@ interface iValidateParamResponse {
 
 You can check the logic used in the apiURl version 1 for more details.
 
-### Parts Definition
+### URL paths Definition
 
 ```javascript
 pathParamsDefinition: iValidateParam = {
@@ -144,7 +144,7 @@ pathParamsDefinition: iValidateParam = {
   };
 ```
 
-### Query Params Definition
+### URL Query Params Definition
 
 ```javascript
 queryParamsDefinition: iValidateParam = {
