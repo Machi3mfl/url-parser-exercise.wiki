@@ -2,6 +2,9 @@
 
 The next class diagram describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.
 
+> **Notation:**
+> The diagram was simplified, only showing the necessary for resolve the use case described in the exercise.
+
 ```mermaid
 classDiagram
 
