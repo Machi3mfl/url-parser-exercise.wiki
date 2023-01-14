@@ -1,4 +1,4 @@
-## Diagram
+## Class diagram
 
 The next class diagram describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.
 
@@ -41,3 +41,11 @@ class URLParser {
 }
 
 ```
+
+## Use case example
+
+* We must receive an url and return the correlative hash depending on url structure
+
+## Scalability
+
+The current solution
